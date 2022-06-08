@@ -1,4 +1,3 @@
-## Creating custom components
 In this article we will go over the structure of a Hubs blender add-on component and we will create a simple component as an example.
 
 ## Creating a new component
