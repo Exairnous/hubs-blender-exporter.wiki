@@ -1,13 +1,5 @@
 ## Creating custom components
-In this sticle we will go over the structure of a Hubs blender add-on component and we will create a simple component as an example.
-
-## Setting up the dev environment
-
-### Loading the add-on from the source folder
-
-### Hot-loading the add-on after changing the code
-
-### Setting up the debugger
+In this article we will go over the structure of a Hubs blender add-on component and we will create a simple component as an example.
 
 ## Creating a new component
 
