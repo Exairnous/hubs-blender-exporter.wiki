@@ -100,7 +100,7 @@ If you export you should see the serialized color property in the json file:
 ```
 </br>
 
-> **Note about properties and export**
+> **Properties and export**
 
 > The GLTF exporter handles the Blender properties serialization but the Hubs add-on applies some transforms to certain types to conform to the expected Hubs client input, specifically in the case of arrays. These are the transforms:
 >
@@ -110,7 +110,7 @@ If you export you should see the serialized color property in the json file:
 > 
 >* Any other atray will be exported as and `{ x, y, z, w }` object depending on the array length.
 
-> **Note about properties visibility**
+> **Properties visibility**
 
 > The Hubs addon won't display in the component panel any property that includes a `HIDDEN` option so if you have an internal property that you don't want exposed, simply add that option to the property's options. If you don't need that property to be persisted in the `.blend` file when saving, you can also add the `SKIP_SAVE` option.
 
