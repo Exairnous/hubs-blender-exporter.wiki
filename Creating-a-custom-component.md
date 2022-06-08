@@ -19,7 +19,7 @@ The component needs to define some information:
 - **node_type**: The node type where the component will be registered.
 - **panel_type**: An array of panel types where the component will be shown.
 - **deps**: An array with all the dependencies that this component requires. All dependencies will be added when this component is added and removed when the component is removed unless some other component requires them.
-- **icon**: The icon to be displayed in the component list for this component. You can use an image (png, jpeg) or a Blender icon id string. In case you use an icon you will need to add the icon file to the `icons` folder and set the icon name as the file name.
+- **icon**: The icon to be displayed in the component list for this component. You can use an image (png, jpeg) or a Blender icon string ID. In case you use an icon you will need to add the icon file to the `icons` folder and set the icon name as the file name. You can find a list of all the available builtin icon IDs [here](https://docs.blender.org/api/current/bpy.types.UILayout.html?highlight=uilayout#bpy.types.UILayout)
 
 In the case of our mirror component, this would look like this:
 
