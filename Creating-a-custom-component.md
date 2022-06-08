@@ -13,9 +13,9 @@ We are going to create an example component to illustrate this process. In our c
 
 ## Adding a component definition
 The component needs to define some information:
-- **name**: The component name. It will be used internally in the components list that every object has when using the Hubs add-on and it's also the name that will be used when the scene is exported as a GLTF file. If the name is not set, the component will fallback to a name in the form: `hubs_component_[Classname]`
+- **name**: It's the name that is used internally in the object's components list and it's also the component name in the GLTF file when the scene is exported. If the name is not set, the component will fallback to the component id which follows the pattern: `hubs_component_[Classname]`
 - **display_name**: The name that will be displayed in any component related UI. If no display name is specified, the class name will be used.
-- **category**: The category the component will fall into in the components list menu. If no category is displayed the component won't show in the components list menu. If your component is a hidden component or it's a dependecy of another component that doesn't have a use by itself simply dont' add a category.
+- **category**: The category the component will fall into in the components list menu. If no category is displayed the component won't show in the components list menu. If your component is a hidden component or it's a dependency of another component that doesn't have a use by itself simply don't add a category.
 - **node_type**: The node type where the component will be registered.
 - **panel_type**: An array of panel types where the component will be shown.
 - **deps**: An array with all the dependencies that this component requires. All dependencies will be added when this component is added and removed when the component is removed unless some other component requires them.
@@ -40,7 +40,7 @@ class Mirror(HubsComponent):
 
 ```
 
-If you run Blender now, you should see the component listed in the components list unde the *Scene* category. At this point that's all, there are no properties or any further functionality but at least the component will be added to the exported GLTF file. You can check that by exporting the scene as a GLTF (GLTF embedded .gltf) and opening it in a text editor. You should see this:
+If you run Blender now, you should see the component listed in the components list under the *Scene* category. At this point that's all, there are no properties or any further functionality but at least the component will be added to the exported GLTF file. You can check that by exporting the scene as a GLTF (GLTF embedded .gltf) and opening it in a text editor. You should see this:
 
 ```json
 "extensions" : {
@@ -56,7 +56,7 @@ Now we need to add some properties to the component.
 ## Adding component properties
 The component properties are just regular Blender API properties, you have a list of all of them [here](https://docs.blender.org/api/current/bpy.props.html?highlight=bpy%20props#module-bpy.props). You can add any type of property that Blender supports.
 
-For our mirror component we will need to expose the the tint property. Blender has different property types and some of them have units and subtypes. For showing a Blender color property we need to set it as a `FloatVectorProperty` property and set the subtype as `COLOR`.
+For our mirror component we will need to expose the the tint property. Blender has different property types and some of them have units and subtypes. For showing a Blender color property we need to set it as a `FloatVectorProperty` property and set the `subtype` as `COLOR`.
 
 Our component would look like this:
 
@@ -84,7 +84,7 @@ class Mirror(HubsComponent):
                                max=1)
 ```
 
-If you reload the component wou will see that now the componnet shows a color property that show the color picked when clicked.
+If you reload the component you will see that now the component shows a color property that show the color picked when clicked.
 
 If you export you should see the serialized color property in the json file:
 
@@ -107,15 +107,15 @@ If you export you should see the serialized color property in the json file:
 >
 >* Arrays that don't specify `unit` and `subtype` will be exported as array.
 > 
->* Any other atray will be exported as and `{ x, y, z, w }` object depending on the array length.
+>* Any other array will be exported as and `{ x, y, z, w }` object depending on the array length.
 
 > **Properties visibility**
 
-> The Hubs addon won't display in the component panel any property that includes a `HIDDEN` option so if you have an internal property that you don't want exposed, simply add that option to the property's options. If you don't need that property to be persisted in the `.blend` file when saving, you can also add the `SKIP_SAVE` option.
+> The Hubs add-on won't display in the component panel any property that includes a `HIDDEN` option so if you have an internal property that you don't want exposed, simply add that option to the property's options. If you don't need that property to be persisted in the `.blend` file when saving, you can also add the `SKIP_SAVE` option.
 
 ## Adding logic to the component
 
-So far the component is pretty static, there is not logic at all, we are just showing pre defined properties. One simple piece of logic that we can add is showing a warning in case the mirror color is black.
+So far the component is pretty static, there is not logic at all, we are just showing predefined properties. One simple piece of logic that we can add is showing a warning in case the mirror color is black.
 
 The base add-on implements a `draw` method. This method is in charge of drawing the content of the component panel once the component is installed. By default this method just looks for the defined component properties and adds them to the panel in a column.
 
@@ -133,7 +133,7 @@ def draw(self, context, layout):
 ```
 
 In the the first line we call the base class method as we still want to draw all the component properties (in this case *color*).
-Then we get the component property from the current selected object. The base `HubsComponent` has a method to get the component id. The component id is what it's used by the Hubs addon intenally as component property name that is attached to the nodes. With the line `getattr(context.object, self.get_id())` we are getting the component instance that is attached to the current selected object.
+Then we get the component property from the current selected object. The base `HubsComponent` has a method to get the component id. The component id is used by the Hubs add-on internally for the component property when attached to an object. With the line `getattr(context.object, self.get_id())` we are getting the component instance that is attached to the current selected object.
 
 Then we just compare if the RGB values of the color property are equal to black and if that's the case we show the warning.
 
@@ -149,7 +149,7 @@ def create_gizmo(cls, ob, gizmo_group):
 def update_gizmo(cls, ob, gizmo):
 ```
 
-There are two alternatives for adding gizmos to a component. A **builting** Blender gizmo or a **custom model**.
+There are two alternatives for adding gizmos to a component. A **builtin** Blender gizmo or a **custom model**.
 
 ### Builtin gizmos
 Blender has a set of builtin gizmos that you can use right away. There is not much information about the builtin gizmos in the docs right now but you can find a list [here](https://developer.blender.org/T68709)
@@ -210,9 +210,9 @@ You will need to update the `hubs_gizmo_shape` attribute and set it to your expo
 
 ### Gizmo update
 
-If you open Blender and attach the mirror component to an object and you move the object around, you will see that the gizmo is updated and it follows the object transformation. That's because the default behaviour for the `update_gizmo` method is to copy the object transforms. 
+If you open Blender and attach the mirror component to an object and you move the object around, you will see that the gizmo is updated and it follows the object transformation. That's because the default behavior for the `update_gizmo` method is to copy the object transforms. 
 
-You will also probaby notice that the gizmo plane is facing +Z but in Hubs the objects use the -Y axis as the forward facing axis. We can make the gizmo to face the right direction overriding the `update_gizmo` method.
+You will also probably notice that the gizmo plane is facing +Z but in Hubs the objects use the -Y axis as the forward facing axis. We can make the gizmo to face the right direction overriding the `update_gizmo` method.
 
 ```python
 @classmethod
@@ -228,11 +228,11 @@ def update_gizmo(cls, ob, gizmo):
 
 In this case we just copy all the object transforms and rotate the gizmo 90 degrees on the X axis to it faces +Y. Now the gizmo should look fine.
 
-Now you can export the new component and as long as you have also added support for this component in the Hubs client, you will see it in action. If you have folowed this tutorial you should see a mirror object in the Hubs client as that component is already implemented.
+Now you can export the new component and as long as you have also added support for this component in the Hubs client, you will see it in action. If you have followed this tutorial you should see a mirror object in the Hubs client as that component is already implemented.
 
 ## What else can I do?
 
-The `HubsComponent` has some more methods that can be overriden to customize your component behaviour. You can take a look at already existing components to see examples of what can be done. Let's take a look at some other overridable methods.
+The `HubsComponent` has some more methods that can be overridden to customize your component behavior. You can take a look at already existing components to see examples of what can be done. Let's take a look at some other methods that you can extend.
 
 ### Export hooks
 ```python
@@ -247,7 +247,7 @@ The `pre_export` and `post_export` methods are called before and after the expor
 def migrate(cls):
 ```
 
-The `migrate` method is called right after a new `.blend` file is loaded so a component can migrate date from previous addon versions.
+The `migrate` method is called right after a new `.blend` file is loaded so a component can migrate date from previous add-on versions.
 
 ### Class registration
 
@@ -263,7 +263,7 @@ The `register`/`unregister` methods are called by the Blender runtime and give t
 def poll(cls, context):
 ```
 
-The `HubsComponent` exposes a `poll` method that is called for every component when the component list is displayed and when the component panel is drawn. In case of returning `True` the component will be drawn otherwise it won't. This is the equivalen to the Blender API `poll` mehod that you can implement in operators to determine if the execution context is valid.
+The `HubsComponent` exposes a `poll` method that is called for every component when the component list is displayed and when the component panel is drawn. In case of returning `True` the component will be drawn otherwise it won't. This is the equivalent to the Blender API `poll` method that you can implement in operators to determine if the execution context is valid.
 
 You can use this if for example a component only makes sense for a specific object type like a `Camera`. The poll method would look like this in that case:
 
