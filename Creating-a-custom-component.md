@@ -185,7 +185,7 @@ In case you need a customized gizmo, you can use your own gizmo model.
 2) Go to the `Scripting` workspace, create a new file and copy&paste the `export_gizmo.py` that you can find under the `scripts` folder.
 3) Click on the `Run script` button and save the file as a `[my_gizmo].py` file under the `components/models` folder.
 
-The `create_gizmo` method for a custom model is quite similar to the one for builtin gizmos but specifying the custom gizmo class. The Hubs add-on includes a utility `CustomModelGizmo` class that implements the basic logic for loading a custom gizmo. You can use that one, extend it or write your own gizmo class. In this case we are going to use the `CustomModelGizmo` class.
+The `create_gizmo` method for a custom model is quite similar to the one for builtin gizmos but specifying the custom gizmo class. The Hubs add-on includes a utility `CustomModelGizmo` class that implements the basic logic for loading a custom gizmo. You can use that one or write your own gizmo class. In this case we are going to use the `CustomModelGizmo` class.
 
 ```python
 @classmethod
