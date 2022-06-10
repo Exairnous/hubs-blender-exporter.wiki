@@ -1,8 +1,10 @@
 # Setup
-It might be useful while developing to be able to load the addon directly from the checkout folder without needing to install it. You can do it in two ways:
+It might be useful while developing to be able to load the addon directly from the checkout folder without needing to actually install the add-on.
+
+You can do it in two ways:
 
 - ### Overriding the Blender user scripts directory
-You can override the Blender user scripts directory from the console to point to the addon repo directory.
+You can override the Blender user scripts directory when launching Blender from a system terminal.
 
 **MacOS**
 
@@ -13,7 +15,7 @@ You can override the Blender user scripts directory from the console to point to
 `BLENDER_USER_SCRIPTS=full_path_to_/hubs-blender-exporter blender`
 
 - ### Symlinking you addon to the Blender user scripts directory
-You can create a symbolic link pointing to `full_path_to_/hubs-blender-exporter/addons/io_hubs_addon` in your current Python scripts directory in Blender. This way you will also load any other addons that you have in that directory.
+Alternatively you can create a symbolic link pointing to `full_path_to_/hubs-blender-exporter/addons/io_hubs_addon` in your current Python scripts directory in Blender. This way you will also load any other add-ons that you have in that directory.
 
 **MacOS and Linux**
 
