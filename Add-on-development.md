@@ -1,5 +1,5 @@
 # Setup
-It might be useful while developing to be able to load the addon directly from the checkout folder without needing to actually install the add-on.
+It might be useful while developing to be able to load the add-on directly from the checkout folder without needing to actually install the add-on.
 
 You can do it in two ways:
 
@@ -14,7 +14,7 @@ You can override the Blender user scripts directory when launching Blender from 
 
 `BLENDER_USER_SCRIPTS=full_path_to_/hubs-blender-exporter blender`
 
-- ### Symlinking you addon to the Blender user scripts directory
+- ### Symlinking you add-on to the Blender user scripts directory
 Alternatively you can create a symbolic link pointing to `full_path_to_/hubs-blender-exporter/addons/io_hubs_addon` in your current Python scripts directory in Blender. This way you will also load any other add-ons that you have in that directory.
 
 **MacOS and Linux**
@@ -27,7 +27,7 @@ You can set or see the current Blender user scripts in the Preferences -> File P
 To enable code completion for the Blender Python API you can install the [Fake Blender Python API module collection]([](https://github.com/nutti/fake-bpy-module/)). You can download the modules using the `setup.sh` script from the repository root or using [pip]([](https://github.com/nutti/fake-bpy-module/#install-via-pip-package)).
 
 # Debugging
-You can debug the addon code with PyCharm or VSCode:
+You can debug the add-on code with PyCharm or VSCode:
 
 - [Debug with PyCharm](https://code.blender.org/2015/10/debugging-python-code-with-pycharm) **NOTE:** If you are using Blender 2.80+, you need the [updated debugger script](https://github.com/ux3d/random-blender-addons/blob/master/remote_debugger.py)
 - [Debug with VSCode](DEBUGGING.md)
