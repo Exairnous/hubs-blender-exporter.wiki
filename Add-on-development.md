@@ -1,10 +1,12 @@
 # Setup
-It might be useful while developing to be able to load the add-on directly from the checkout folder without needing to actually install the add-on.
+While developing a Blender add-on, it is useful to be able to load the add-on directly from the checkout folder without needing to actually installing the add-on in Blender. 
 
-You can do it in two ways:
+Blender let you set a directory to look for and load add-ons at start time. You can find this setting in the preferences under File Paths -> Scripts. The scripts directory needs to point to a directory that contains an **addons** folder.
+
+You can load your add-on source code using the Blender scripts directory in two ways:
 
 - ### Overriding the Blender user scripts directory
-You can override the Blender user scripts directory when launching Blender from a system terminal.
+You can override the Blender user scripts directory when launching Blender from a system terminal. This will temporarily use the new directory during the current session.
 
 **MacOS**
 
@@ -15,7 +17,7 @@ You can override the Blender user scripts directory when launching Blender from 
 `BLENDER_USER_SCRIPTS=full_path_to_/hubs-blender-exporter blender`
 
 - ### Symlinking you add-on to the Blender user scripts directory
-Alternatively you can create a symbolic link pointing to `full_path_to_/hubs-blender-exporter/addons/io_hubs_addon` in your current Python scripts directory in Blender. This way you will also load any other add-ons that you have in that directory.
+If you have already set the scripts preference and you want to keep on using the same directory and load the Hubs add-on from there, you can create a symbolic link pointing to `full_path_to_/hubs-blender-exporter/addons/io_hubs_addon`. This way you will load the Hubs add-on along with any other add-ons that you already had in that directory.
 
 **MacOS and Linux**
 
@@ -37,4 +39,4 @@ To run the tests locally, your system should have a blender executable in the pa
 
 The latest version of [Yarn](https://yarnpkg.com/en/) should also be installed.
 
-Then, in the tests folder of this repository, run yarn install, followed by yarn run test.
+Then, in the tests folder of this repository, `run yarn install`, followed by `yarn run test`.
