@@ -1,12 +1,14 @@
 # Setup
-While developing a Blender add-on, it is useful to be able to load the add-on directly from the checkout folder without needing to actually installing the add-on in Blender. 
+While developing a Blender add-on, it might be useful to be able to load the add-on directly from the checkout folder instead of installing the add-on in Blender from a zip file. 
 
-Blender let you set a directory to look for and load add-ons at start time. You can find this setting in the preferences under File Paths -> Scripts. The scripts directory needs to point to a directory that contains an **addons** folder.
+Blender lets you set a directory to load add-ons at start time. You can find this setting in the preferences under File Paths -> Scripts. Blender will look for an `addons` folder inside the scripts directory so make sure that you follow that structure.
 
-You can load your add-on source code using the Blender scripts directory in two ways:
+If you are not already using the Blender scripts preference, you can load the Hubs add-on from source simply by setting that preference to `full_path_to_/hubs-blender-exporter`.
+
+If you are already using the Blender scripts preferences, you can load the Hubs add-on from that folder in two ways:
 
 - ### Overriding the Blender user scripts directory
-You can override the Blender user scripts directory when launching Blender from a system terminal. This will temporarily use the new directory during the current session.
+You can override the Blender user scripts directory when launching Blender from a system terminal. This will temporarily use the new directory during the current session so it won't load the add-ons in the overriden path.
 
 **MacOS**
 
@@ -17,13 +19,11 @@ You can override the Blender user scripts directory when launching Blender from 
 `BLENDER_USER_SCRIPTS=full_path_to_/hubs-blender-exporter blender`
 
 - ### Symlinking you add-on to the Blender user scripts directory
-If you have already set the scripts preference and you want to keep on using the same directory and load the Hubs add-on from there, you can create a symbolic link pointing to `full_path_to_/hubs-blender-exporter/addons/io_hubs_addon`. This way you will load the Hubs add-on along with any other add-ons that you already had in that directory.
+Alternatively you can create a symbolic link pointing to `full_path_to_/hubs-blender-exporter/addons/io_hubs_addon`. This way you will load the Hubs add-on along with any other add-ons that you already had in the Blender scripts directory.
 
 **MacOS and Linux**
 
 `ln -s full_path_to/hubs-blender-exporter/addons/io_hubs_addon full_path_to/blender_user_scrips_dir`
-
-You can set or see the current Blender user scripts in the Preferences -> File Paths -> Scripts
 
 # Code Completion
 To enable code completion for the Blender Python API you can install the [Fake Blender Python API module collection]([](https://github.com/nutti/fake-bpy-module/)). You can download the modules using the `setup.sh` script from the repository root or using [pip]([](https://github.com/nutti/fake-bpy-module/#install-via-pip-package)).
