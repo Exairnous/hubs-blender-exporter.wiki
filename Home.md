@@ -1,3 +1,4 @@
+## What is the Hubs Blender add-on?
 The Hubs Blender add-on helps artists export [Blender](https://blender.org) scenes to [Mozilla Hubs](https://hubs.mozilla.com).
 
 If you are an artist you might be interested in learning how to use the Blender add-onto create scenes and avatars for Hubs
