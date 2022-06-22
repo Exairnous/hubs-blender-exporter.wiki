@@ -10,7 +10,10 @@ You can find video tutorials in [YouTube](https://www.youtube.com/c/MozillaHubs)
 ### For developers
 
 If you are a Hubs developer you can find more information about how to get started with Hubs Blender add-on development in this Wiki.
+You might be interested in starting with the environment setup and writing your first component to understand the components architecture:
 
 [Environment Setup](https://github.com/MozillaReality/hubs-blender-exporter/wiki/Environment-setup)
+
+[Creating your first component](https://github.com/MozillaReality/hubs-blender-exporter/wiki/Creating-custom-components)
 
 Happy Blending!
