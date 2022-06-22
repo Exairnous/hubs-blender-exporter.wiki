@@ -11,4 +11,6 @@ You can find video tutorials in [YouTube](https://www.youtube.com/c/MozillaHubs)
 
 If you are a Hubs developer you can find more information about how to get started with Hubs Blender add-on development in this Wiki.
 
+[Environment Setup](https://github.com/MozillaReality/hubs-blender-exporter/wiki/Environment-setup)
+
 Happy Blending!
