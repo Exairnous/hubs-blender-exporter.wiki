@@ -39,4 +39,4 @@ To run the tests locally, your system should have a blender executable in the pa
 
 The latest version of [Yarn](https://yarnpkg.com/en/) should also be installed.
 
-Then, in the tests folder of this repository, `run yarn install`, followed by `yarn run test`.
+Then, in the tests folder of this repository, run `yarn install`, followed by `yarn run test`.
