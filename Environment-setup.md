@@ -32,7 +32,7 @@ To enable code completion for the Blender Python API you can install the [Fake B
 You can debug the add-on code with PyCharm or VSCode:
 
 - [Debug with PyCharm](https://code.blender.org/2015/10/debugging-python-code-with-pycharm) **NOTE:** If you are using Blender 2.80+, you need the [updated debugger script](https://github.com/ux3d/random-blender-addons/blob/master/remote_debugger.py)
-- [Debug with VSCode](DEBUGGING.md)
+- [Debug with VSCode](https://github.com/AlansCodeLog/blender-debugger-for-vscode)
 
 # Testing
 To run the tests locally, your system should have a blender executable in the path that launches the desired version of Blender.
